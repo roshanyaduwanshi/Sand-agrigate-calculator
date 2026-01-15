@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material Calculator (Tasla)</title>
+
+<style>
+body {
+    font-family: system-ui, sans-serif;
+    background: #f0f2f5;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+.container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.1);
+}
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+label {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    display: block;
+}
+input {
+    width: 100%;
+    padding: 14px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+    margin-bottom: 12px;
+}
+input:focus {
+    border-color: #3498db;
+    outline: none;
+}
+input[readonly] {
+    background: #f4f4f4;
+}
+.green {
+    color: #1e8f3e;
+    font-weight: bold;
+}
+#total {
+    background: #2c3e50;
+    color: white;
+    font-weight: bold;
+}
+.small {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 12px;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    background: #e74c3c;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Material Calculator (Tasla)</h2>
+
+    <label>Sand (Tasla)</label>
+    <input type="number" step="any" id="sand" onfocus="setMode('s')" onblur="calculate()">
+
+    <label>Cement (Tasla)</label>
+    <input type="number" step="any" id="cement" onfocus="setMode('c')" onblur="calculate()">
+
+    <label class="green">Cement (Bags – Exact)</label>
+    <input type="text" id="cementBags" class="green" readonly>
+    <div class="small">2 tasla = 1 bag (exact)</div>
+
+    <label>Aggregate (Tasla)</label>
+    <input type="number" step="any" id="aggregate" onfocus="setMode('a')" onblur="calculate()">
+
+    <label>Total Material (Tasla)</label>
+    <input type="text" id="total" readonly>
+
+    <button onclick="clearAll()">Clear All</button>
+</div>
+
+<script>
+const sand = document.getElementById("sand");
+const cement = document.getElementById("cement");
+const aggregate = document.getElementById("aggregate");
+const cementBags = document.getElementById("cementBags");
+const total = document.getElementById("total");
+
+let mode = "s"; // s = sand, c = cement, a = aggregate
+
+function setMode(m) {
+    mode = m;
+}
+
+function calculate() {
+    let s, c, a;
+
+    if (mode === "s" && sand.value !== "") {
+        s = parseFloat(sand.value);
+        c = s / 2;
+        a = s * 1.5;
+    }
+
+    if (mode === "c" && cement.value !== "") {
+        c = parseFloat(cement.value);
+        s = c * 2;
+        a = s * 1.5;
+    }
+
+    if (mode === "a" && aggregate.value !== "") {
+        a = parseFloat(aggregate.value);
+        s = a / 1.5;
+        c = s / 2;
+    }
+
+    if (!isNaN(s) && !isNaN(c) && !isNaN(a)) {
+        sand.value = s.toFixed(2);
+        cement.value = c.toFixed(2);
+        aggregate.value = a.toFixed(2);
+
+        const bags = c / 2; // 2 tasla = 1 bag
+        cementBags.value = bags.toFixed(2) + " bags";
+
+        total.value = (s + c + a).toFixed(2);
+    }
+}
+
+function clearAll() {
+    sand.value = "";
+    cement.value = "";
+    aggregate.value = "";
+    cementBags.value = "";
+    total.value = "";
+    mode = "s";
+}
+</script>
+
+</body>
+</html>
